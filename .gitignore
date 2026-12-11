@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+bandit_report.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Load test results
+load_tests/results/
+
+# Logs
+*.log
+*.jsonl
+/var/log/
+
+# Secrets
+*.pem
+*.key
+*.crt
+secrets/
+
+# Docker
+.dockerignore
+
+# Azure
+.azure/
+
+# Data
+data/*.json.bak

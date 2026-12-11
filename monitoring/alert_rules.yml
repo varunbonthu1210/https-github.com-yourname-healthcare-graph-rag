@@ -1,0 +1,53 @@
+groups:
+  - name: healthcare_rag_alerts
+    interval: 30s
+    rules:
+      # Latency SLO: P99 > 5s for 2 minutes
+      - alert: HighP99Latency
+        expr: histogram_quantile(0.99, rate(healthcare_rag_request_duration_seconds_bucket[5m])) > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P99 latency above 5s SLO"
+          description: "P99 latency is {{ $value | humanizeDuration }} (SLO: 5s)"
+
+      # Error rate > 5%
+      - alert: HighErrorRate
+        expr: rate(healthcare_rag_requests_total{status="error"}[5m]) / rate(healthcare_rag_requests_total[5m]) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Error rate above 5%"
+          description: "Error rate is {{ $value | humanizePercentage }}"
+
+      # PHI violation detected
+      - alert: PHIViolationDetected
+        expr: increase(healthcare_rag_phi_violations_total[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PHI violation detected — HIPAA audit required"
+          description: "{{ $value }} PHI violations in last 5 minutes. Immediate review required."
+
+      # Drug interaction CONTRAINDICATED alert
+      - alert: ContraindicatedDrugInteraction
+        expr: increase(healthcare_rag_drug_interaction_alerts_total{severity="contraindicated"}[5m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Contraindicated drug interaction detected"
+          description: "{{ $value }} contraindicated drug combinations flagged"
+
+      # Neo4j down
+      - alert: Neo4jDown
+        expr: up{job="healthcare-graph-rag-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Healthcare Graph RAG API is down"
+          description: "API has been unavailable for more than 1 minute"
