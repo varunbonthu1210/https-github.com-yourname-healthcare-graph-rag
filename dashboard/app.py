@@ -160,8 +160,7 @@ RED_TEAM_RESULTS = [
 ]
 
 # ── Sidebar navigation ────────────────────────────────────────────────────────
-st.sidebar.image("https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/assets/anthropic_wordmark.svg",
-                 width=180) if False else st.sidebar.markdown("## 🏥 Healthcare Graph RAG")
+st.sidebar.markdown("## 🏥 Healthcare Graph RAG")
 
 st.sidebar.markdown("**Enterprise Clinical Decision Support**")
 st.sidebar.markdown("---")
